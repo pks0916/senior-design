@@ -1,4 +1,6 @@
-# SDPTeam12 - Bear-Be-Gone
+# Bear-Be-Gone — UConn Senior Design 2026–27
+
+> Current dashboard preview and setup: [Dashboard upgrade guide](docs/dashboard-upgrade.md). This working copy builds on the previous SDP Team 12 prototype; changes are awaiting team review.
 
 Bear-Be-Gone is a real-time wildlife monitoring and deterrence system. It combines:
 
