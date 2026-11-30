@@ -43,7 +43,7 @@ function About() {
           <div className={styles.subsection}>
             <h3>Our Components:</h3>
             <ul>
-              <li>YOLO Version 11 and Camera: The software we use that recognizes bears from other animals or humans. It distinguishes them using our code and an attached camera that captures visuals when activated by the motion sensor.</li>
+              <li>YOLO26 and Camera: The software we use that recognizes bears from other animals or humans. It distinguishes them using our code and an attached camera that captures visuals when activated by the motion sensor.</li>
               <li>Raspberry Pi 5: This is our controlling component that receives signals from our hardware like the camera and processes it using our code to register certain actions, like releasing noise from the air horn upon detecting the bear.</li>
               <li>Compressed Air Horn: Our heavy-duty intimidation device that will release large amounts of noise to scare away the bear upon recognition by our visual processing software and hardware.</li>
               <li>Motion Sensor: Our motion sensor is on standby 24/7, ready to activate our visual processing unit upon detecting any activity so that as little power as possible is being used by our consumers.</li>

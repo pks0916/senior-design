@@ -5,7 +5,7 @@
   "detInterval": 60,
   "alarmLen": 10,
   "imgLimit": 10,
-  "yoloModel": "yolo11n_720_ncnn_model",
+  "yoloModel": "yolo26n_720_ncnn_model",
   "yoloTask": "detect",
   "motionThresh": 18,
   "minChangeArea": 5000,

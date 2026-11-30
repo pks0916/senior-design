@@ -1,7 +1,7 @@
 # requirements.txt
 
 # YOLO / computer vision
-ultralytics>=8.3.0
+ultralytics>=8.4.0  # YOLO26 support requires 8.4+
 
 # GPIO (Raspberry Pi)
 gpiozero>=2.0
