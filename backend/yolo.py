@@ -274,6 +274,7 @@ def detection(
     debug = cfg["debug"]
     static_dir = cfg["staticDir"]
     os.makedirs(static_dir, exist_ok=True)
+    # Updated to YOLO26n (NCNN export, 736px) from YOLO11n; set via "yoloModel" in config.json
     model = YOLO(cfg["yoloModel"], task=cfg["yoloTask"])
     motion_thresh = cfg["motionThresh"]
     min_change_area = cfg["minChangeArea"]
