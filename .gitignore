@@ -1,0 +1,17 @@
+
+# Local SQLite database files
+backend/*.db
+backend/*.db-journal
+backend/*.db-wal
+backend/*.db-shm
+
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+backend/static/
+backend/*.lock
+backend/*.tmp
