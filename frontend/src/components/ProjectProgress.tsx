@@ -142,9 +142,9 @@ export default function ProjectProgress() {
         </div>
       </section>
       <p className="project-credit">
-        Built on the inherited Bear-Be-Gone prototype. These changes are in a
-        local working preview awaiting team review; they have not been merged or
-        deployed.
+        Built on the inherited Bear-Be-Gone prototype. This page describes the current software update. Hardware and field
+        validation are tracked separately; this website does not claim verified
+        wildlife detection or deterrence results.
       </p>
     </div>
   );

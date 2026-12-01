@@ -1,13 +1,13 @@
-# Dashboard upgrade — team review
+# Dashboard upgrade — setup and recovery
 
-Review branch: `parth/dashboard-upgrade`, based on Parth's existing SQLite commit `0dbf6b1`. The branch is intended for a draft pull request into `main`; no merge or website deployment is part of this change. The original Downloads clone and inherited ZIP are untouched. Andy's documentation PR remains separate.
+This update builds on Parth's SQLite commit `0dbf6b1` and incorporates the November 30 `main` at `13da138e4f38e67a51d44ce1c04d0d73aa5bf390`, including the team's YOLO26 update and Andy's documentation. The original Downloads clone and inherited ZIP are untouched. Merging source code does not deploy a hosted website.
 
 ## Preview without a Pi or backend
 
-Use a separate review clone and Node 22.18+ (Node 24 recommended):
+Use a separate clone and Node 22.18+ (Node 24 recommended):
 
 ```sh
-git clone --branch parth/dashboard-upgrade https://github.com/pks0916/senior-design.git bear-be-gone-review
+git clone https://github.com/pks0916/senior-design.git bear-be-gone-review
 cd bear-be-gone-review/frontend
 npm ci
 npm run dev
@@ -21,7 +21,7 @@ Open the address printed by Vite and append `?demo=1` (normally `http://127.0.0.
 
 ## Returning to the previous version
 
-`main` remains the unchanged team version at `77cb5ee77578198454b72486d5f3997ba991e996` while this PR is under review. Use a separate clone of `main` to run it without disturbing the review branch. Keeping this branch does not replace the old code. If the team decides against the change, leave the PR unmerged or close it.
+The pre-merge team version is preserved at commit `13da138e4f38e67a51d44ce1c04d0d73aa5bf390`. A separate ZIP and a local `backup/main-before-dashboard-2026-11-30-13da138` branch capture that state, including the latest teammate changes. To inspect the old source without changing current work, use a separate clone checked out at that commit. If a shared rollback is needed after merging, revert the dashboard merge with a new pull request rather than rewriting `main` history.
 
 The inherited October archive and the before-dashboard ZIP are separate local recovery copies; neither is added to this repository. Git tracks source code, not runtime SQLite databases or uploaded images. Keep real runtime data backed up separately before testing the backend against it.
 
@@ -80,13 +80,13 @@ npm test
 npm run build
 ```
 
-13 backend tests cover fresh startup, upload/retrieval, duplicate protection, conflicts, invalid input, database-failure cleanup, search/date filters/pagination, summary counts, full filtered exports, telemetry, shared history, socket events, mocked commands, and stream cleanup. Seven frontend tests cover combined filters, date boundaries, stale telemetry, uptime, image URLs, CSV escaping, and summaries.
+16 backend tests cover fresh startup, upload/retrieval, duplicate protection, conflicts, invalid input, database-failure cleanup, search/date filters/pagination, summary counts, full filtered exports, telemetry, shared history, socket events, mocked commands, and stream cleanup. Eight frontend tests cover combined filters, date boundaries, stale telemetry, uptime, image URLs, CSV escaping, and summaries.
 
 Browser review includes filtering, pagination, event details, CSV download, preview control confirmation, device health, live empty state, and responsive navigation. No physical Pi, camera, deterrent, wildlife accuracy, or deployment was tested.
 
 ## Remaining work
 
-Authentication, production deployment, device-generated event IDs, physical command acknowledgments, persistent upload retries, image retention, and multi-device telemetry ownership remain separate tasks. A browser cooldown is not server-side rate limiting. Image and database writes remain separate; crash recovery and simultaneous uploads need further work. Runtime telemetry and command connections reset at server restart. Historical timestamps without an offset are interpreted in server local time when serialized; existing database rows are not migrated. Review API compatibility and deployment with teammates before merging.
+Authentication, production deployment, device-generated event IDs, physical command acknowledgments, persistent upload retries, image retention, and multi-device telemetry ownership remain separate tasks. A browser cooldown is not server-side rate limiting. Image and database writes remain separate; crash recovery and simultaneous uploads need further work. Runtime telemetry and command connections reset at server restart. Historical timestamps without an offset are interpreted in server local time when serialized; existing database rows are not migrated. Review API compatibility and deployment with teammates before using real devices or exposing the server remotely.
 
 ## Second design pass: team identity and capture review
 
